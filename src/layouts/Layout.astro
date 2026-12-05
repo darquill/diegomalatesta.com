@@ -77,13 +77,29 @@ import { Font } from "astro:assets";
 <style is:global>
   :root {
     color-scheme: light dark;
-    --color-bg-light: oklch(98% 0.005 80);
-    --color-bg-dark: oklch(18% 0.01 80);
-    --color-text-light: oklch(22% 0.01 80);
-    --color-text-dark: oklch(90% 0.01 80);
+
+    --color-bg-light: oklch(96.7% 0.011 90);
+    --color-bg-dark: oklch(17.9% 0.011 80);
+    --color-text-light: oklch(20.6% 0.011 81);
+    --color-text-dark: oklch(91.4% 0.012 85);
+    --color-link-light: oklch(47.1% 0.084 217);
+    --color-link-dark: oklch(91.5% 0.136 195);
+    --color-visited-light: oklch(46.2% 0.175 338);
+    --color-visited-dark: oklch(77.6% 0.228 327);
+    --color-accent-light: oklch(50.6% 0.126 55);
+    --color-accent-dark: oklch(100% 0 0);
 
     --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
     --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --color-link: light-dark(var(--color-link-light), var(--color-link-dark));
+    --color-visited: light-dark(
+      var(--color-visited-light),
+      var(--color-visited-dark)
+    );
+    --color-accent: light-dark(
+      var(--color-accent-light),
+      var(--color-accent-dark)
+    );
 
     --default-padding: 2rem;
   }
@@ -101,6 +117,18 @@ import { Font } from "astro:assets";
     font-family: var(--font-literata);
     font-size: 1.125rem;
     line-height: 1.5;
+  }
+
+  a:link {
+    color: var(--color-link);
+  }
+
+  a:visited {
+    color: var(--color-visited);
+  }
+
+  hr {
+    border-color: var(--color-accent);
   }
 
   .page {
