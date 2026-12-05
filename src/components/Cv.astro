@@ -3,7 +3,7 @@ import * as cv from "../assets/cv.md";
 const compiled = await cv.compiledContent();
 ---
 
-<article class="cv">
+<article class:list={["page"]}>
   <Fragment set:html={compiled} />
 </article>
 

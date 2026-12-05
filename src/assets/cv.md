@@ -1,11 +1,3 @@
-# Diego Malatesta
-
-## Product Engineer · Milan, Italy
-
-[diego@quillabs.net](mailto://diego@quillabs.net) | [+39 3516997590](tel://+393516997590) | [github.com/darquill](https://github.com/darquill) | [linkedin.com/in/diegomalatesta](https://www.linkedin.com/in/diegomalatesta/) | [quillabs.net](https://quillabs.net)
-
-## Profile
-
 Product Engineer based in Milan with over 20 years of experience building high-performance web products.
 I've taken complex, business-critical systems and made them fast and maintainable: a 10x+ throughput improvement in real-time updates, a 40% faster data grid, and a build pipeline made 15x faster.
 I defined architecture across teams and delivered full rewrites on hard deadlines, while staying hands-on with React, TypeScript, Node.js and agentic development. Fully remote since 2020.
@@ -16,9 +8,7 @@ I defined architecture across teams and delivered full rewrites on hard deadline
 
 **2026 - Present** | **Freelance**, _Remote_
 
-- Help established teams ship modern web products end to end, bridging the gap between product teams and engineers.
-- Build production-ready products, from concept to launch, using React, TypeScript, Node.js, and PostgreSQL.
-- Build prototypes for quick proof of concept validation.
+- Help established teams ship modern web products end to end, building production-ready apps from concept to launch with React, TypeScript, Node.js, and PostgreSQL, and prototyping fast for quick proof-of-concept validation.
 - Improved loading speed performance of a complex data grid component by 40%.
 - Refactored and cleaned up code reducing the number of code smells and anti-patterns by 70%.
 - Delivered an agenda web application for pet grooming salons (React, TypeScript, PostgreSQL), from first client meeting to MVP deployment in 1 month. Delivered the full requested feature set in 3 months.
@@ -27,7 +17,7 @@ I defined architecture across teams and delivered full rewrites on hard deadline
 
 **2020 - 2025** | **The Agora Companies (APSI)**, _Remote, Ireland_
 
-- Joined as Senior Frontend Engineer and was promoted to Principal Frontend Engineer and Frontend Architect. Led a team of 10 engineers.
+- Senior Frontend Engineer, promoted to Principal Frontend Engineer and Frontend Architect, from IC to leading 10 engineers.
 - Led two major business-critical legacy application rewrites (TypeScript, React and Vue), from planning to delivery, both delivered on time within a hard 18-month deadline, generating around $300M annual revenue.
 - Defined the company frontend architecture, creating a NX monorepo with shared libraries. This helped cut the initial development time of another team's application by 6 months, saving the company around $200K in vendor costs.
 - Created a bespoke form configuration framework (React, Zod, React Hook Form) which cut development time of new sections by 80%.
@@ -82,3 +72,4 @@ Tech Leadership, Mentoring, Agile, Stakeholder Management, Cross-functional Coll
 ## Free Time
 
 I practice Ving Tsun, run and play TTRPGs, play electric bass, and enjoy sci-fi videogames.
+

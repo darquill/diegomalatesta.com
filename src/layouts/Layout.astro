@@ -1,3 +1,7 @@
+---
+import { Font } from "astro:assets";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,19 +9,53 @@
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-literata" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <title>Diego Malatesta - Product Engineer</title>
   </head>
   <body>
-    <slot />
+    <header>
+      <hgroup>
+        <h1>Diego Malatesta</h1>
+        <p>
+          Product Engineer <span aria-hidden="true">·</span> Milan, Italy
+        </p>
+      </hgroup>
+    </header>
+    <main>
+      <slot />
+    </main>
   </body>
 </html>
 
-<style>
+<style is:global>
   html,
   body {
     margin: 0;
     width: 100%;
     height: 100%;
+  }
+
+  body {
+    font-family: var(--font-literata);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  @media screen and (min-width: 48em) {
+    .page {
+      max-width: 46rem;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<style>
+  @media screen and (min-width: 48em) {
+    header {
+      max-width: 46rem;
+      margin: 0 auto;
+      text-align: center;
+    }
   }
 </style>
