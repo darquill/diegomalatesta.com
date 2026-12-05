@@ -11,6 +11,7 @@ import { Font } from "astro:assets";
     <link rel="icon" href="/favicon.ico" />
     <Font cssVariable="--font-literata" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light dark" />
     <title>Diego Malatesta - Product Engineer</title>
   </head>
   <body>
@@ -29,6 +30,19 @@ import { Font } from "astro:assets";
 </html>
 
 <style is:global>
+  :root {
+    color-scheme: light dark;
+    --color-bg-light: oklch(98% 0.005 80);
+    --color-bg-dark: oklch(18% 0.01 80);
+    --color-text-light: oklch(22% 0.01 80);
+    --color-text-dark: oklch(90% 0.01 80);
+
+    --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
+    --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+
+    --default-padding: 2rem;
+  }
+
   html,
   body {
     margin: 0;
@@ -37,9 +51,15 @@ import { Font } from "astro:assets";
   }
 
   body {
+    background: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-literata);
     font-size: 1.125rem;
     line-height: 1.5;
+  }
+
+  .page {
+    padding: var(--default-padding);
   }
 
   @media screen and (min-width: 48em) {
@@ -51,6 +71,10 @@ import { Font } from "astro:assets";
 </style>
 
 <style>
+  header {
+    padding: var(--default-padding);
+  }
+
   @media screen and (min-width: 48em) {
     header {
       max-width: 46rem;
