@@ -1,0 +1,10 @@
+---
+import * as cv from "../assets/cv.md";
+const compiled = await cv.compiledContent();
+---
+
+<article class="cv">
+  <Fragment set:html={compiled} />
+</article>
+
+<style></style>
