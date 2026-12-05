@@ -135,24 +135,6 @@ import { Font } from "astro:assets";
     padding: var(--default-padding);
   }
 
-  .main-navigation ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 1em;
-    list-style: none;
-    padding: 1em;
-  }
-
-  .main-navigation ul li::after {
-    content: "·";
-    margin-left: 1em;
-  }
-
-  .main-navigation ul li:last-child::after {
-    content: "";
-  }
-
   @media screen and (min-width: 48em) {
     .page {
       max-width: 46rem;
@@ -170,6 +152,37 @@ import { Font } from "astro:assets";
 <style>
   header {
     padding: var(--default-padding);
+  }
+
+  hgroup {
+    text-align: center;
+  }
+
+  .main-navigation ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    list-style: none;
+    padding: 1em;
+  }
+
+  @media screen and (min-width: 48em) {
+    header {
+      max-width: 46rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .main-navigation ul li::after {
+      content: "·";
+      margin-left: 1em;
+    }
+
+    .main-navigation ul li:last-child::after {
+      content: "";
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -195,14 +208,6 @@ import { Font } from "astro:assets";
     }
     to {
       background-position: 0 0;
-    }
-  }
-
-  @media screen and (min-width: 48em) {
-    header {
-      max-width: 46rem;
-      margin: 0 auto;
-      text-align: center;
     }
   }
 </style>
