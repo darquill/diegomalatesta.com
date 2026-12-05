@@ -12,7 +12,7 @@ import { Font } from "astro:assets";
     <Font cssVariable="--font-literata" />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="light dark" />
-    <title>Diego Malatesta - Product Engineer</title>
+    <title>Diego Malatesta · Product Engineer</title>
   </head>
   <body>
     <header>
@@ -22,6 +22,51 @@ import { Font } from "astro:assets";
           Product Engineer <span aria-hidden="true">·</span> Milan, Italy
         </p>
       </hgroup>
+      <nav class="main-navigation" aria-label="Primary">
+        <ul>
+          <li>
+            <a
+              href="/"
+              aria-current={Astro.url.pathname === "/" ? "page" : undefined}
+            >
+              Home
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contact"
+              aria-current={
+                Astro.url.pathname === "/contact" ? "page" : undefined
+              }
+            >
+              Contact Me
+            </a>
+          </li>
+          <li>
+            <a
+              href="/blog"
+              aria-current={Astro.url.pathname === "/blog" ? "page" : undefined}
+            >
+              Blog
+            </a>
+          </li>
+          <li>
+            <a
+              href="/portfolio"
+              aria-current={
+                Astro.url.pathname === "/portfolio" ? "page" : undefined
+              }
+            >
+              Portfolio
+            </a>
+          </li>
+          <li>
+            <a href="/Diego_Malatesta_CV.pdf" download>
+              Download CV (PDF, 192 KB)
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
     <main>
       <slot />
@@ -73,6 +118,24 @@ import { Font } from "astro:assets";
 <style>
   header {
     padding: var(--default-padding);
+  }
+
+  .main-navigation ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1em;
+    list-style: none;
+    padding: 1em;
+  }
+
+  .main-navigation ul li::after {
+    content: "·";
+    margin-left: 1em;
+  }
+
+  .main-navigation ul li:last-child::after {
+    content: "";
   }
 
   @media screen and (min-width: 48em) {
