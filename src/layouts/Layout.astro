@@ -86,8 +86,8 @@ import { Font } from "astro:assets";
     --color-link-dark: oklch(91.5% 0.136 195);
     --color-visited-light: oklch(46.2% 0.175 338);
     --color-visited-dark: oklch(77.6% 0.228 327);
-    --color-accent-light: oklch(50.6% 0.126 55);
-    --color-accent-dark: oklch(100% 0 0);
+    --color-accent-light: oklch(47.1% 0.084 217);
+    --color-accent-dark: oklch(91.5% 0.136 195);
 
     --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
     --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
@@ -127,24 +127,11 @@ import { Font } from "astro:assets";
     color: var(--color-visited);
   }
 
-  hr {
-    border-color: var(--color-accent);
+  h3 {
+    color: var(--color-accent);
   }
 
   .page {
-    padding: var(--default-padding);
-  }
-
-  @media screen and (min-width: 48em) {
-    .page {
-      max-width: 46rem;
-      margin: 0 auto;
-    }
-  }
-</style>
-
-<style>
-  header {
     padding: var(--default-padding);
   }
 
@@ -164,6 +151,51 @@ import { Font } from "astro:assets";
 
   .main-navigation ul li:last-child::after {
     content: "";
+  }
+
+  @media screen and (min-width: 48em) {
+    .page {
+      max-width: 46rem;
+      margin: 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<style>
+  header {
+    padding: var(--default-padding);
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    hgroup {
+      background: linear-gradient(
+          110deg,
+          var(--color-text) 40%,
+          var(--color-accent) 45%,
+          var(--color-link) 50%,
+          var(--color-visited) 55%,
+          var(--color-text) 60%
+        )
+        0 0 / 300% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: sheen 6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
   }
 
   @media screen and (min-width: 48em) {
