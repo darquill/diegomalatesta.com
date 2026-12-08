@@ -12,12 +12,12 @@ export default defineConfig({
     options: {
       variants: [{
         src: ['./src/assets/fonts/Literata.woff2'],
-        weight: 'normal',
+        weight: '400 700',
         style: 'normal'
       },
       {
         src: ['./src/assets/fonts/Literata-Italic.woff2'],
-        weight: 'normal',
+        weight: '400',
         style: 'italic'
       }],
     }
