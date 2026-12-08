@@ -7,14 +7,16 @@ export default defineConfig({
     provider: fontProviders.local(),
     name: "Literata",
     cssVariable: "--font-literata",
+    fallbacks: ["serif"],
+    display: "optional",
     options: {
       variants: [{
-        src: ['./src/assets/fonts/Literata.ttf'],
+        src: ['./src/assets/fonts/Literata.woff2'],
         weight: 'normal',
         style: 'normal'
       },
       {
-        src: ['./src/assets/fonts/Literata-Italic.ttf'],
+        src: ['./src/assets/fonts/Literata-Italic.woff2'],
         weight: 'normal',
         style: 'italic'
       }],
