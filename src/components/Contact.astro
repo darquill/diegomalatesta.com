@@ -1,0 +1,77 @@
+<article class="page">
+  <h2>Contact Me</h2>
+  <p>
+    Drop a line to tell me what you are working on and how I can help you.
+    <br />I reply within one working day.
+  </p>
+  <p>
+    Fields marked with <span class="required-mark">*</span> are required.
+  </p>
+  <form
+    class="contact-form"
+    action="https://forms.formward.eu/f/88aa2c58-a31e-4168-9eef-a01ef9f221e1"
+    method="POST"
+  >
+    <label for="name">
+      Name
+      <span aria-hidden="true" class="required-mark">
+        *
+      </span>
+    </label>
+    <input type="text" name="name" id="name" required autocomplete="name" />
+    <label for="email">
+      Email
+      <span aria-hidden="true" class="required-mark">
+        *
+      </span>
+    </label>
+    <input type="email" name="email" id="email" required autocomplete="email" />
+    <label for="message">
+      Message
+      <span aria-hidden="true" class="required-mark">
+        *
+      </span>
+    </label>
+    <textarea name="message" id="message" required></textarea>
+    <label for="how_did_you_find_me">How did you find me?</label>
+    <input type="text" name="how_did_you_find_me" id="how_did_you_find_me" />
+    <input
+      type="text"
+      name="_gotcha"
+      tabindex="-1"
+      autocomplete="off"
+      style="position:absolute;left:-9999px"
+      aria-hidden="true"
+    />
+    <button type="submit">Send</button>
+  </form>
+</article>
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 1rem;
+    font-family: inherit;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+  }
+
+  .contact-form textarea {
+    height: 10rem;
+  }
+
+  .contact-form button {
+    align-self: center;
+    padding: 1rem 2rem;
+    font: inherit;
+  }
+
+  .required-mark {
+    color: var(--color-required);
+  }
+</style>

@@ -4,5 +4,17 @@
     "lcp": 728,
     "cls": 0,
     "inp": 16
+  },
+  "/contact/": {
+    "fcp": 716,
+    "lcp": 716,
+    "cls": 0,
+    "inp": null
+  },
+  "/thankyou/": {
+    "fcp": 724,
+    "lcp": 724,
+    "cls": 0,
+    "inp": null
   }
 }

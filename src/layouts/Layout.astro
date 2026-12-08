@@ -1,5 +1,15 @@
 ---
 import { Font } from "astro:assets";
+import Socials from "../components/Socials.astro";
+
+interface Props {
+  title?: string;
+  noIndex?: boolean;
+}
+
+const { title, noIndex } = Astro.props;
+const siteShortTitle = "Diego Malatesta";
+const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
 ---
 
 <!doctype html>
@@ -17,7 +27,8 @@ import { Font } from "astro:assets";
       content="Principal Full-Stack Engineer based in Milan, Italy. Over 15 years I've
                 turned complex, business-critical systems into fast, maintainable products."
     />
-    <title>Diego Malatesta · Principal Full-Stack Engineer</title>
+    {noIndex && <meta name="robots" content="noindex" />}
+    <title>{title ? `${title} · ${siteShortTitle}` : siteTitle}</title>
   </head>
   <body>
     <header class="site-header">
@@ -28,7 +39,7 @@ import { Font } from "astro:assets";
           Italy
         </p>
       </hgroup>
-      <nav class="main-navigation" aria-label="Primary">
+      <nav class="navigation" aria-label="Primary">
         <ul>
           <li>
             <a
@@ -42,7 +53,7 @@ import { Font } from "astro:assets";
             <a
               href="/contact"
               aria-current={
-                Astro.url.pathname === "/contact" ? "page" : undefined
+                Astro.url.pathname.startsWith("/contact") ? "page" : undefined
               }
             >
               Contact Me
@@ -51,7 +62,9 @@ import { Font } from "astro:assets";
           <li>
             <a
               href="/blog"
-              aria-current={Astro.url.pathname === "/blog" ? "page" : undefined}
+              aria-current={
+                Astro.url.pathname.startsWith("/blog") ? "true" : undefined
+              }
             >
               Blog
             </a>
@@ -60,7 +73,7 @@ import { Font } from "astro:assets";
             <a
               href="/portfolio"
               aria-current={
-                Astro.url.pathname === "/portfolio" ? "page" : undefined
+                Astro.url.pathname.startsWith("/portfolio") ? "page" : undefined
               }
             >
               Portfolio
@@ -78,23 +91,7 @@ import { Font } from "astro:assets";
       <slot />
     </main>
     <footer>
-      <nav class="main-navigation" aria-label="Socials">
-        <ul>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/diegomalatesta/"
-              target="_blank"
-            >
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/darquill" target="_blank">
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <Socials />
     </footer>
   </body>
 </html>
@@ -113,6 +110,12 @@ import { Font } from "astro:assets";
     --color-visited-dark: oklch(77.6% 0.228 327);
     --color-accent-light: oklch(47.1% 0.084 217);
     --color-accent-dark: oklch(91.5% 0.136 195);
+    --color-required-light: oklch(50% 0.15 27); /* 5.89:1 on --color-bg-light */
+    --color-required-dark: oklch(75% 0.12 27); /* ≈8:1 on --color-bg-dark */
+    --color-required: light-dark(
+      var(--color-required-light),
+      var(--color-required-dark)
+    );
 
     --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
     --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
@@ -126,6 +129,8 @@ import { Font } from "astro:assets";
       var(--color-accent-dark)
     );
 
+    --font-size: 1.125rem;
+    --line-height: 1.5;
     --default-padding: 2rem;
   }
 
@@ -140,8 +145,8 @@ import { Font } from "astro:assets";
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-literata);
-    font-size: 1.125rem;
-    line-height: 1.5;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
   }
 
   a:link {
@@ -158,6 +163,27 @@ import { Font } from "astro:assets";
 
   .page {
     padding: var(--default-padding);
+  }
+
+  .navigation ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    list-style: none;
+    padding: 1em;
+  }
+
+  @media screen and (min-width: 50em) {
+    .navigation ul li::after {
+      content: "·" / "";
+      margin-left: 1em;
+    }
+
+    .navigation ul li:last-child::after {
+      content: "";
+    }
   }
 
   @media screen and (min-width: 48em) {
@@ -187,27 +213,6 @@ import { Font } from "astro:assets";
 
   hgroup {
     text-align: center;
-  }
-
-  .main-navigation ul {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1em;
-    list-style: none;
-    padding: 1em;
-  }
-
-  @media screen and (min-width: 50em) {
-    .main-navigation ul li::after {
-      content: "·" / "";
-      margin-left: 1em;
-    }
-
-    .main-navigation ul li:last-child::after {
-      content: "";
-    }
   }
 
   @media screen and (min-width: 48em) {
