@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier ./src --write",
-    "a11y": "astro build && node scripts/a11y.mjs"
+    "a11y": "astro build && node scripts/a11y.mjs",
+    "perf": "astro build && node scripts/perf.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
