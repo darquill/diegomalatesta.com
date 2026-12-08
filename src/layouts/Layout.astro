@@ -15,11 +15,12 @@ import { Font } from "astro:assets";
     <title>Diego Malatesta · Product Engineer</title>
   </head>
   <body>
-    <header>
+    <header class="site-header">
       <hgroup>
         <h1>Diego Malatesta</h1>
         <p>
-          Product Engineer <span aria-hidden="true">·</span> Milan, Italy
+          Principal Full-Stack Engineer <span aria-hidden="true">·</span> Milan,
+          Italy
         </p>
       </hgroup>
       <nav class="main-navigation" aria-label="Primary">
@@ -62,7 +63,7 @@ import { Font } from "astro:assets";
           </li>
           <li>
             <a href="/Diego_Malatesta_CV.pdf" download>
-              Download CV (PDF, 192 KB)
+              Download CV (PDF, 206 KB)
             </a>
           </li>
         </ul>
@@ -145,6 +146,12 @@ import { Font } from "astro:assets";
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+
+  @media print {
+    .site-header {
+      display: none;
     }
   }
 </style>
