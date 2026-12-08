@@ -39,8 +39,14 @@
     </ul>
     <details class="more">
       <summary>
-        <span class="closed">Read more</span>
-        <span class="open">Show less</span>
+        <span class="closed">
+          Read more
+          <span class="visually-hidden"> about The Agora Companies</span>
+        </span>
+        <span class="open">
+          Show less
+          <span class="visually-hidden"> about The Agora Companies</span>
+        </span>
       </summary>
       <ul>
         <li>
@@ -131,8 +137,12 @@
     </ul>
     <details class="more">
       <summary>
-        <span class="closed">Read more</span>
-        <span class="open">Show less</span>
+        <span class="closed">
+          Read more<span class="visually-hidden"> about 888 / BetBright</span>
+        </span>
+        <span class="open">
+          Show less<span class="visually-hidden"> about 888 / BetBright</span>
+        </span>
       </summary>
       <ul>
         <li>
@@ -192,8 +202,12 @@
     </ul>
     <details class="more">
       <summary>
-        <span class="closed">Read more</span>
-        <span class="open">Show less</span>
+        <span class="closed">
+          Read more<span class="visually-hidden"> about Motta OnLine</span>
+        </span>
+        <span class="open">
+          Show less<span class="visually-hidden"> about Motta OnLine</span>
+        </span>
       </summary>
       <ul>
         <li>Set up and maintained an internal FTP server.</li>
@@ -347,6 +361,15 @@
 
   .inline-list li:not(:last-child)::after {
     content: ", ";
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .more summary {

@@ -12,7 +12,7 @@ import { Font } from "astro:assets";
     <Font cssVariable="--font-literata" />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="light dark" />
-    <title>Diego Malatesta · Product Engineer</title>
+    <title>Diego Malatesta · Principal Full-Stack Engineer</title>
   </head>
   <body>
     <header class="site-header">
@@ -183,7 +183,7 @@ import { Font } from "astro:assets";
     }
 
     .main-navigation ul li::after {
-      content: "·";
+      content: "·" / "";
       margin-left: 1em;
     }
 
@@ -205,7 +205,7 @@ import { Font } from "astro:assets";
         0 0 / 300% 100%;
       background-clip: text;
       color: transparent;
-      animation: sheen 6s ease-in-out infinite;
+      animation: sheen 6s ease-in-out 1;
     }
   }
 
