@@ -212,30 +212,4 @@ import { Font } from "astro:assets";
       text-align: center;
     }
   }
-
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    hgroup {
-      background: linear-gradient(
-          110deg,
-          var(--color-text) 40%,
-          var(--color-accent) 45%,
-          var(--color-link) 50%,
-          var(--color-visited) 55%,
-          var(--color-text) 60%
-        )
-        0 0 / 300% 100%;
-      background-clip: text;
-      color: transparent;
-      animation: sheen 6s ease-in-out 1;
-    }
-  }
-
-  @keyframes sheen {
-    from {
-      background-position: 100% 0;
-    }
-    to {
-      background-position: 0 0;
-    }
-  }
 </style>
