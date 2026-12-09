@@ -46,3 +46,5 @@ export const socials: Social[] = [
     url: "https://github.com/darquill",
   },
 ];
+
+export const CV_STATIC_URI = "";

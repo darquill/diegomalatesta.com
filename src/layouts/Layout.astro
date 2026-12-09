@@ -5,6 +5,7 @@ import {
   siteShortTitle,
   getNavigation,
   socials,
+  CV_STATIC_URI,
 } from "../config.ts";
 
 interface Props {
@@ -52,11 +53,13 @@ const navigation = getNavigation(Astro.url.pathname);
               </a>
             </li>
           ))}
-          <li>
-            <a href="/Diego_Malatesta_CV.pdf" download>
-              Download CV (PDF, 206 KB)
-            </a>
-          </li>
+          {CV_STATIC_URI !== "" && (
+            <li>
+              <a href={CV_STATIC_URI} download>
+                Download CV (PDF, 206 KB)
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
     </header>
