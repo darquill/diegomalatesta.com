@@ -47,4 +47,4 @@ export const socials: Social[] = [
   },
 ];
 
-export const CV_STATIC_URI = "";
+export const CV_STATIC_URI: string = "https://static.diegomalatesta.com/Diego_Malatesta_CV.pdf"
