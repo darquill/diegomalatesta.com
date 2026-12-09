@@ -6,11 +6,51 @@ interface Props {
   noIndex?: boolean;
 }
 
+interface NavigationItem {
+  url: string;
+  label: string;
+  current: boolean;
+  inFooter: boolean;
+}
+
+interface Social {
+  label: string;
+  url: string;
+}
+
 const { title, noIndex } = Astro.props;
 const siteShortTitle = "Diego Malatesta";
 const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
 
-const socials = [
+const pathname = Astro.url.pathname;
+const navigation: NavigationItem[] = [
+  {
+    url: "/",
+    label: "Home",
+    current: pathname === "/",
+    inFooter: false,
+  },
+  {
+    url: "/contact",
+    label: "Contact Me",
+    current: pathname.startsWith("/contact"),
+    inFooter: true,
+  },
+  {
+    url: "/blog",
+    label: "Blog",
+    current: pathname.startsWith("/blog"),
+    inFooter: false,
+  },
+  {
+    url: "/portfolio",
+    label: "Portfolio",
+    current: pathname.startsWith("/portfolio"),
+    inFooter: false,
+  },
+];
+
+const socials: Social[] = [
   {
     label: "LinkedIn",
     url: "https://www.linkedin.com/in/diegomalatesta/",
@@ -51,44 +91,13 @@ const socials = [
       </hgroup>
       <nav class="navigation" aria-label="Primary">
         <ul>
-          <li>
-            <a
-              href="/"
-              aria-current={Astro.url.pathname === "/" ? "page" : undefined}
-            >
-              Home
-            </a>
-          </li>
-          <li>
-            <a
-              href="/contact"
-              aria-current={
-                Astro.url.pathname.startsWith("/contact") ? "page" : undefined
-              }
-            >
-              Contact Me
-            </a>
-          </li>
-          <li>
-            <a
-              href="/blog"
-              aria-current={
-                Astro.url.pathname.startsWith("/blog") ? "true" : undefined
-              }
-            >
-              Blog
-            </a>
-          </li>
-          <li>
-            <a
-              href="/portfolio"
-              aria-current={
-                Astro.url.pathname.startsWith("/portfolio") ? "page" : undefined
-              }
-            >
-              Portfolio
-            </a>
-          </li>
+          {navigation.map(({ url, label, current }) => (
+            <li>
+              <a href={url} aria-current={current ? "page" : undefined}>
+                {label}
+              </a>
+            </li>
+          ))}
           <li>
             <a href="/Diego_Malatesta_CV.pdf" download>
               Download CV (PDF, 206 KB)
@@ -103,16 +112,15 @@ const socials = [
     <footer class="site-footer">
       <nav class="navigation" aria-label="Footer navigation">
         <ul>
-          <li>
-            <a
-              href="/contact"
-              aria-current={
-                Astro.url.pathname.startsWith("/contact") ? "page" : undefined
-              }
-            >
-              Contact Me
-            </a>
-          </li>
+          {navigation
+            .filter(({ inFooter }) => inFooter)
+            .map(({ url, label, current }) => (
+              <li>
+                <a href={url} aria-current={current ? "page" : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
           {socials.map(({ label, url }) => (
             <li>
               <a href={url}>{label}</a>
