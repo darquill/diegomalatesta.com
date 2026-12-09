@@ -1,5 +1,5 @@
-service: diegomalatesta-www
-image: quillabs/diegomalatesta-www
+service: diegomalatesta-com
+image: darquill/diegomalatesta-com
 servers:
   web:
     - quillabs-node-01.quillabs.net
