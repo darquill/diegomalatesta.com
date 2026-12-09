@@ -3,6 +3,7 @@ export interface NavigationItem {
   label: string;
   current: boolean;
   inFooter: boolean;
+  enabled: boolean;
 }
 
 export interface Social {

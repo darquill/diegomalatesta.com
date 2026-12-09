@@ -10,26 +10,30 @@ export const getNavigation = (pathname: string): NavigationItem[] => [
     label: "Home",
     current: pathname === "/",
     inFooter: false,
+    enabled: true,
   },
   {
     url: "/contact",
     label: "Contact Me",
     current: pathname.startsWith("/contact"),
     inFooter: true,
+    enabled: true,
   },
   {
     url: "/blog",
     label: "Blog",
     current: pathname.startsWith("/blog"),
     inFooter: false,
+    enabled: false,
   },
   {
     url: "/portfolio",
     label: "Portfolio",
     current: pathname.startsWith("/portfolio"),
     inFooter: false,
+    enabled: false,
   },
-];
+].filter(({ enabled }) => enabled);
 
 export const socials: Social[] = [
   {
