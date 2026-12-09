@@ -1,65 +1,20 @@
 ---
 import { Font } from "astro:assets";
+import {
+  siteTitle,
+  siteShortTitle,
+  getNavigation,
+  socials,
+} from "../config.ts";
 
 interface Props {
   title?: string;
   noIndex?: boolean;
 }
 
-interface NavigationItem {
-  url: string;
-  label: string;
-  current: boolean;
-  inFooter: boolean;
-}
-
-interface Social {
-  label: string;
-  url: string;
-}
-
 const { title, noIndex } = Astro.props;
-const siteShortTitle = "Diego Malatesta";
-const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
 
-const pathname = Astro.url.pathname;
-const navigation: NavigationItem[] = [
-  {
-    url: "/",
-    label: "Home",
-    current: pathname === "/",
-    inFooter: false,
-  },
-  {
-    url: "/contact",
-    label: "Contact Me",
-    current: pathname.startsWith("/contact"),
-    inFooter: true,
-  },
-  {
-    url: "/blog",
-    label: "Blog",
-    current: pathname.startsWith("/blog"),
-    inFooter: false,
-  },
-  {
-    url: "/portfolio",
-    label: "Portfolio",
-    current: pathname.startsWith("/portfolio"),
-    inFooter: false,
-  },
-];
-
-const socials: Social[] = [
-  {
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/diegomalatesta/",
-  },
-  {
-    label: "GitHub",
-    url: "https://github.com/darquill",
-  },
-];
+const navigation = getNavigation(Astro.url.pathname);
 ---
 
 <!doctype html>
