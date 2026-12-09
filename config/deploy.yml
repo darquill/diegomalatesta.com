@@ -1,0 +1,24 @@
+service: diegomalatesta-www
+image: quillabs/diegomalatesta-www
+servers:
+  web:
+    - quillabs-node-01.quillabs.net
+proxy:
+  ssl: true
+  hosts:
+    - diegomalatesta.com
+    - www.diegomalatesta.com
+  app_port: 80
+  run:
+    log_max_size: ""
+logging:
+  driver: journald
+registry:
+  server: ghcr.io
+  username: darquill
+  password:
+     - KAMAL_REGISTRY_PASSWORD
+builder:
+  arch: amd64
+ssh:
+  user: deploy
