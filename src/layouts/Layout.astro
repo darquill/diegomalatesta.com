@@ -1,6 +1,5 @@
 ---
 import { Font } from "astro:assets";
-import Socials from "../components/Socials.astro";
 
 interface Props {
   title?: string;
@@ -10,6 +9,17 @@ interface Props {
 const { title, noIndex } = Astro.props;
 const siteShortTitle = "Diego Malatesta";
 const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
+
+const socials = [
+  {
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/diegomalatesta/",
+  },
+  {
+    label: "GitHub",
+    url: "https://github.com/darquill",
+  },
+];
 ---
 
 <!doctype html>
@@ -90,8 +100,27 @@ const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
     <main>
       <slot />
     </main>
-    <footer>
-      <Socials />
+    <footer class="site-footer">
+      <nav class="navigation" aria-label="Footer navigation">
+        <ul>
+          <li>
+            <a
+              href="/contact"
+              aria-current={
+                Astro.url.pathname.startsWith("/contact") ? "page" : undefined
+              }
+            >
+              Contact Me
+            </a>
+          </li>
+          {socials.map(({ label, url }) => (
+            <li>
+              <a href={url}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p>Diego Malatesta · P.IVA IT04256970130</p>
     </footer>
   </body>
 </html>
@@ -175,6 +204,12 @@ const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
     padding: 1em;
   }
 
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
   @media screen and (min-width: 50em) {
     .navigation ul li::after {
       content: "·" / "";
@@ -187,7 +222,8 @@ const siteTitle = `${siteShortTitle} · Principal Full-Stack Engineer`;
   }
 
   @media screen and (min-width: 48em) {
-    .page {
+    .page,
+    .site-footer {
       max-width: 48rem;
       margin: 0 auto;
     }
